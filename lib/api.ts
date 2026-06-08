@@ -51,6 +51,15 @@ export async function fetchIssue(token: string, id: number): Promise<Issue> {
   return res.json() as Promise<Issue>;
 }
 
+export async function deleteIssue(token: string, id: number): Promise<void> {
+  const res = await fetch(`${BASE_URL}/v1/issues/${id}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (!res.ok) throw new Error(`Failed to delete issue: ${res.status}`);
+}
+
 export async function patchIssueStatus(
   token: string,
   id: number,
